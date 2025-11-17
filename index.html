@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Topic 2 Lesson 2 BOSS BATTLE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --line-height: 1.5;
+      --letter-spacing: 0em;
+      --word-spacing: 0em;
+      --bg-color: #f4f4f8;
+      --text-color: #222;
+      --card-bg: #ffffff;
+      --accent-color: #ff9800;
+      --border-radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      line-height: var(--line-height);
+      letter-spacing: var(--letter-spacing);
+      word-spacing: var(--word-spacing);
+      background: var(--bg-color);
+      color: var(--text-color);
+    }
+
+    body.high-contrast {
+      --bg-color: #000000;
+      --text-color: #ffffff;
+      --card-bg: #111111;
+    }
+
+    a {
+      color: #1976d2;
+    }
+
+    header,
+    main,
+    footer {
+      width: 100%;
+    }
+
+    .translate-bar {
+      background: #222;
+      color: #fff;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .translate-bar-label {
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .translate-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-right: 16px;
+    }
+
+    .translate-pill {
+      border: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #424242;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: background 0.2s;
+    }
+
+    .translate-pill:hover {
+      background: #616161;
+    }
+
+    #google_translate_element {
+      background: #333;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    .audio-banner {
+      background: #ff9800;
+      color: #222;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+      font-size: 0.95rem;
+    }
+
+    .audio-banner strong {
+      font-size: 1.1rem;
+    }
+
+    .keys {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 4px 0;
+    }
+
+    .key {
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      border: 1px solid rgba(0,0,0,0.15);
+      font-weight: 600;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.15);
+    }
+
+    .audio-banner small {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .main-container {
+      max-width: 900px;
+      margin: 16px auto 40px;
+      padding: 0 12px 40px;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    .page-hints {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .email-box {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 10px 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+      border-left: 4px solid #1976d2;
+      min-width: 230px;
+      font-size: 0.88rem;
+    }
+
+    .email-box-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .row > .col {
+      flex: 1 1 260px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .control-group {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .control-group.inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 0.85rem;
+    }
+
+    .slider-output {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    .pill-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill-toggle {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #999;
+      font-size: 0.8rem;
+      cursor: pointer;
+      background: #fafafa;
+    }
+
+    .pill-toggle.active {
+      background: #1976d2;
+      color: #fff;
+      border-color: #1976d2;
+    }
+
+    .question-card {
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      position: relative;
+      cursor: default;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+
+    .question-number {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .question-type-label {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #eee;
+    }
+
+    .question-text {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .options {
+      margin-bottom: 6px;
+    }
+
+    .options label {
+      font-weight: 400;
+    }
+
+    .mic-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+
+    .mic-btn {
+      font-size: 0.85rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid #ff9800;
+      background: #fff7e6;
+      cursor: pointer;
+    }
+
+    .mic-btn:hover {
+      background: #ffe0b2;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #b71c1c;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .hint.visible {
+      display: block;
+    }
+
+    .question-card.highlighted {
+      background: #fff9c4;
+      border-color: #fdd835;
+      box-shadow: 0 0 0 2px #fff59d;
+    }
+
+    .adhd-focus .question-card {
+      display: none;
+    }
+
+    .adhd-focus .question-card.active-question {
+      display: block;
+    }
+
+    .adhd-focus-note {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #1976d2;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #222;
+    }
+
+    .btn-warning {
+      background: #ffb300;
+      color: #222;
+    }
+
+    .results {
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .results-strong {
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.1);
+      padding: 12px;
+      font-size: 0.8rem;
+      text-align: center;
+      background: #f0f0f0;
+    }
+
+    body.high-contrast footer {
+      background: #111;
+      border-color: #555;
+    }
+
+    @media (max-width: 600px) {
+      .email-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Translate Bar -->
+  <div class="translate-bar">
+    <span class="translate-bar-label">Translate this entire page:</span>
+    <div class="translate-pills">
+      <button type="button" class="translate-pill" data-lang="en">English</button>
+      <button type="button" class="translate-pill" data-lang="es">Español</button>
+      <button type="button" class="translate-pill" data-lang="ar">العربية</button>
+      <button type="button" class="translate-pill" data-lang="fr">Français</button>
+      <button type="button" class="translate-pill" data-lang="pt">Português</button>
+      <button type="button" class="translate-pill" data-lang="sq">Shqip</button>
+      <button type="button" class="translate-pill" data-lang="zh-CN">简体中文</button>
+      <button type="button" class="translate-pill" data-lang="zh-TW">繁體中文</button>
+      <button type="button" class="translate-pill" data-lang="ko">한국어</button>
+      <button type="button" class="translate-pill" data-lang="vi">Tiếng Việt</button>
+    </div>
+    <div id="google_translate_element"></div>
+  </div>
+
+  <!-- Chromebook Audio Banner -->
+  <div class="audio-banner">
+    <strong>📣 STUDENTS: WANT THIS READ TO YOU?</strong>
+    <div>
+      On your Chromebook press
+      <span class="keys">
+        <span class="key">Search</span> + <span class="key">S</span>
+      </span>
+    </div>
+    <div>Then click and drag over the words you want it to read.</div>
+    <small>If it doesn’t read, tell your teacher — that’s a Chromebook setting, not you.</small>
+  </div>
+
+  <main class="main-container">
+    <div class="title-row">
+      <div>
+        <h1>Topic 2 Lesson 2 BOSS BATTLE</h1>
+        <div class="page-hints">
+          Topic 2 p. 15 (empire, ally, abundant, govern), p. 16 (Sargon, cultural traits), p. 19 (Hammurabi’s Code).
+        </div>
+      </div>
+      <aside class="email-box">
+        <div class="email-box-title">Email subject to use:</div>
+        <div><strong>Topic 2 Lesson 2 Boss Battle</strong></div>
+        <div class="small-note">Make sure this is the subject line when you email your teacher.</div>
+      </aside>
+    </div>
+
+    <!-- Accessibility Panel -->
+    <section class="card" aria-label="Accessibility settings">
+      <h2>Accessibility Controls</h2>
+      <div class="row">
+        <div class="col">
+          <div class="control-group">
+            <label for="fontPicker">Font family</label>
+            <select id="fontPicker">
+              <option value="system">System default</option>
+              <option value="arial">Arial</option>
+              <option value="verdana">Verdana</option>
+              <option value="comic">Comic Sans</option>
+              <option value="lexend">Lexend</option>
+              <option value="atkinson">Atkinson Hyperlegible</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="lineSpacingSlider" class="slider-label">Line spacing</label>
+            <input type="range" id="lineSpacingSlider" min="1" max="2" step="0.1" value="1.5">
+            <div class="slider-output">Current: <span id="lineSpacingValue">1.5</span></div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="control-group">
+            <label for="letterSpacingSlider" class="slider-label">Letter spacing</label>
+            <input type="range" id="letterSpacingSlider" min="0" max="0.25" step="0.01" value="0">
+            <div class="slider-output">Current: <span id="letterSpacingValue">0.00</span> em</div>
+          </div>
+          <div class="control-group">
+            <label for="wordSpacingSlider" class="slider-label">Word spacing</label>
+            <input type="range" id="wordSpacingSlider" min="0" max="0.3" step="0.02" value="0">
+            <div class="slider-output">Current: <span id="wordSpacingValue">0.00</span> em</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pill-toggles">
+        <button type="button" id="highContrastToggle" class="pill-toggle">High contrast</button>
+        <button type="button" id="adhdFocusToggle" class="pill-toggle">ADHD focus</button>
+        <button type="button" id="highlighterToggle" class="pill-toggle">Highlighter</button>
+      </div>
+      <div class="adhd-focus-note">
+        ADHD focus will show one question at a time. When you answer or interact with a question, the next one will appear.
+      </div>
+    </section>
+
+    <!-- Student Info & Submittal -->
+    <form id="bossForm" novalidate>
+      <section class="card" aria-label="Student info">
+        <h2>Student Info &amp; Submittal</h2>
+        <div class="row">
+          <div class="col">
+            <div class="control-group">
+              <label for="studentEmail">Student Email <span style="color:#b71c1c">*</span></label>
+              <input type="email" id="studentEmail" required placeholder="you@school.org">
+            </div>
+            <div class="control-group">
+              <label for="firstName">First Name <span style="color:#b71c1c">*</span></label>
+              <input type="text" id="firstName" required>
+            </div>
+          </div>
+          <div class="col">
+            <div class="control-group">
+              <label for="lastName">Last Name <span style="color:#b71c1c">*</span></label>
+              <input type="text" id="lastName" required>
+            </div>
+            <div class="control-group">
+              <label for="period">Hour / Period <span style="color:#b71c1c">*</span></label>
+              <input type="text" id="period" required placeholder="Example: 3rd hour">
+            </div>
+          </div>
+        </div>
+        <div class="small-note">Fields marked with * are required before you submit.</div>
+      </section>
+
+      <!-- Questions -->
+      <section class="card" aria-label="Boss Battle Questions">
+        <h2>Boss Battle Questions</h2>
+
+        <!-- Q1 Multiple Choice -->
+        <div class="question-card" data-question-id="Q1">
+          <div class="question-header">
+            <span class="question-number">Q1</span>
+            <span class="question-type-label">Multiple choice</span>
+          </div>
+          <div class="question-text">
+            An <strong>________</strong> is a large territory of many peoples and lands controlled by one ruler.
+          </div>
+          <div class="options">
+            <label><input type="radio" name="q1" value="a"> A. Farmland</label><br>
+            <label><input type="radio" name="q1" value="b"> B. City-state</label><br>
+            <label><input type="radio" name="q1" value="c"> C. Empire</label><br>
+            <label><input type="radio" name="q1" value="d"> D. Ziggurat</label>
+          </div>
+          <div id="hint-q1" class="hint">Check Topic 2, p. 15.</div>
+        </div>
+
+        <!-- Q2 Multiple Choice -->
+        <div class="question-card" data-question-id="Q2">
+          <div class="question-header">
+            <span class="question-number">Q2</span>
+            <span class="question-type-label">Multiple choice</span>
+          </div>
+          <div class="question-text">
+            An <strong>ally</strong> is best described as:
+          </div>
+          <div class="options">
+            <label><input type="radio" name="q2" value="a"> A. A ruler who conquers other lands</label><br>
+            <label><input type="radio" name="q2" value="b"> B. A state that works with others for a shared purpose</label><br>
+            <label><input type="radio" name="q2" value="c"> C. A worker who farms the land</label><br>
+            <label><input type="radio" name="q2" value="d"> D. A person who writes laws</label>
+          </div>
+          <div id="hint-q2" class="hint">Check Topic 2, p. 15.</div>
+        </div>
+
+        <!-- Q3 Fill-in -->
+        <div class="question-card" data-question-id="Q3">
+          <div class="question-header">
+            <span class="question-number">Q3</span>
+            <span class="question-type-label">Fill in the blank</span>
+          </div>
+          <div class="question-text">
+            Farmers in Mesopotamia produced an <strong>________</strong> amount of grain, meaning “more than enough.”
+          </div>
+          <input type="text" id="q3" autocomplete="off">
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q3">🎤 Say it</button>
+            <span class="small-note">Use your voice instead of typing.</span>
+          </div>
+          <div id="hint-q3" class="hint">Check Topic 2, p. 15.</div>
+        </div>
+
+        <!-- Q4 Fill-in -->
+        <div class="question-card" data-question-id="Q4">
+          <div class="question-header">
+            <span class="question-number">Q4</span>
+            <span class="question-type-label">Fill in the blank</span>
+          </div>
+          <div class="question-text">
+            <strong>Sargon</strong> created one of the world’s first ________ by conquering the city-states of Sumer.
+          </div>
+          <input type="text" id="q4" autocomplete="off">
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q4">🎤 Say it</button>
+          </div>
+          <div id="hint-q4" class="hint">Check Topic 2, p. 16.</div>
+        </div>
+
+        <!-- Q5 Fill-in -->
+        <div class="question-card" data-question-id="Q5">
+          <div class="question-header">
+            <span class="question-number">Q5</span>
+            <span class="question-type-label">Fill in the blank</span>
+          </div>
+          <div class="question-text">
+            Shared food, language, and religious practices are examples of a group’s <strong>________ ________</strong>.
+          </div>
+          <input type="text" id="q5" autocomplete="off" placeholder="Two-word answer">
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q5">🎤 Say it</button>
+          </div>
+          <div id="hint-q5" class="hint">Check Topic 2, p. 16.</div>
+        </div>
+
+        <!-- Q6 Fill-in -->
+        <div class="question-card" data-question-id="Q6">
+          <div class="question-header">
+            <span class="question-number">Q6</span>
+            <span class="question-type-label">Fill in the blank</span>
+          </div>
+          <div class="question-text">
+            Hammurabi ruled over <strong>________</strong> of people living in his empire.
+          </div>
+          <input type="text" id="q6" autocomplete="off">
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q6">🎤 Say it</button>
+          </div>
+          <div id="hint-q6" class="hint">Check Topic 2, p. 19.</div>
+        </div>
+
+        <!-- Q7 Matching -->
+        <div class="question-card" data-question-id="Q7">
+          <div class="question-header">
+            <span class="question-number">Q7</span>
+            <span class="question-type-label">Matching</span>
+          </div>
+          <div class="question-text">
+            Match the term with the best definition. Use the dropdowns.
+          </div>
+          <div class="small-note">
+            Definitions:<br>
+            A. Groups of lands and peoples under one ruler<br>
+            B. Laws carved into stone that everyone could see<br>
+            C. To rule or lead a people
+          </div>
+          <div class="options">
+            <label>
+              Hammurabi’s Code:
+              <select id="q7a">
+                <option value="">-- choose --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </label><br>
+            <label>
+              Govern:
+              <select id="q7b">
+                <option value="">-- choose --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </label><br>
+            <label>
+              Empire:
+              <select id="q7c">
+                <option value="">-- choose --</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </label>
+          </div>
+          <div id="hint-q7" class="hint">Check Topic 2, p. 15 and p. 19.</div>
+        </div>
+
+        <!-- Q8 Short answer -->
+        <div class="question-card" data-question-id="Q8">
+          <div class="question-header">
+            <span class="question-number">Q8</span>
+            <span class="question-type-label">Short answer</span>
+          </div>
+          <div class="question-text">
+            Explain one benefit of having written laws like Hammurabi’s Code. Use evidence from the textbook.
+          </div>
+          <textarea id="q8"></textarea>
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q8">🎤 Say it</button>
+          </div>
+          <div class="small-note">This question is teacher-scored. Do your best to explain clearly.</div>
+        </div>
+
+        <!-- Q9 Short answer / draw -->
+        <div class="question-card" data-question-id="Q9">
+          <div class="question-header">
+            <span class="question-number">Q9</span>
+            <span class="question-type-label">Short answer / draw</span>
+          </div>
+          <div class="question-text">
+            Describe or sketch how an empire might keep control over distant lands (think allies, governors, and armies).
+          </div>
+          <textarea id="q9"></textarea>
+          <div class="mic-row">
+            <button type="button" class="mic-btn" data-target="q9">🎤 Say it</button>
+          </div>
+          <div class="small-note">
+            Optional drawing: open <strong>Google Drawings</strong> (docs.google.com/drawings) in another tab, make your sketch, and share it with your teacher.
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions & Results -->
+      <section class="card">
+        <h2>Save, Load, and Submit</h2>
+        <div class="button-row">
+          <button type="button" id="saveProgressBtn" class="btn btn-secondary">Save Progress (local)</button>
+          <button type="button" id="loadProgressBtn" class="btn btn-secondary">Load Progress</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Submit &amp; Email Teacher</button>
+        </div>
+        <div class="results" id="results"></div>
+      </section>
+    </form>
+  </main>
+
+  <footer>
+    Adapted for accessibility · Topic 2 Lesson 2 BOSS BATTLE · PixelED Path LLC
+  </footer>
+
+  <!-- Google Translate Script -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {pageLanguage: 'en'},
+        'google_translate_element'
+      );
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- Main JS -->
+  <script>
+    (function() {
+      const STORAGE_KEY = 'topic2_lesson2_boss_battle_v1';
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let highlighterMode = false;
+
+      const ANSWER_KEY = {
+        q1: { type: 'mc', correct: 'c', hintId: 'hint-q1', label: 'Q1', pageHint: 'Topic 2, p. 15' },
+        q2: { type: 'mc', correct: 'b', hintId: 'hint-q2', label: 'Q2', pageHint: 'Topic 2, p. 15' },
+        q3: { type: 'text', correct: ['abundant'], hintId: 'hint-q3', label: 'Q3', pageHint: 'Topic 2, p. 15' },
+        q4: { type: 'text', correct: ['empire', 'an empire'], hintId: 'hint-q4', label: 'Q4', pageHint: 'Topic 2, p. 16' },
+        q5: { type: 'text', correct: ['cultural traits'], hintId: 'hint-q5', label: 'Q5', pageHint: 'Topic 2, p. 16' },
+        q6: { type: 'text', correct: ['thousands'], hintId: 'hint-q6', label: 'Q6', pageHint: 'Topic 2, p. 19' }
+      };
+
+      const MATCH_KEY = {
+        q7a: { correct: 'B', parentHintId: 'hint-q7', label: 'Q7: Hammurabi’s Code', pageHint: 'Topic 2, p. 19' },
+        q7b: { correct: 'C', parentHintId: 'hint-q7', label: 'Q7: Govern', pageHint: 'Topic 2, p. 15' },
+        q7c: { correct: 'A', parentHintId: 'hint-q7', label: 'Q7: Empire', pageHint: 'Topic 2, p. 15' }
+      };
+
+      function normalize(str) {
+        return (str || '')
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, ' ')
+          .replace(/\s+/g, ' ');
+      }
+
+      function levenshtein(a, b) {
+        a = a || '';
+        b = b || '';
+        const m = a.length;
+        const n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(
+              dp[i - 1][j] + 1,
+              dp[i][j - 1] + 1,
+              dp[i - 1][j - 1] + cost
+            );
+          }
+        }
+        return dp[m][n];
+      }
+
+      function fuzzyMatch(input, answers) {
+        const normInput = normalize(input);
+        if (!normInput) return false;
+        return answers.some(ans => {
+          const normAns = normalize(ans);
+          if (!normAns) return false;
+          if (normInput === normAns) return true;
+          const dist = levenshtein(normInput, normAns);
+          const threshold = Math.max(2, Math.floor(normAns.length * 0.25));
+          return dist <= threshold;
+        });
+      }
+
+      function applyFontFamily(value) {
+        let family;
+        switch (value) {
+          case 'arial':
+            family = 'Arial, Helvetica, sans-serif';
+            break;
+          case 'verdana':
+            family = 'Verdana, Geneva, sans-serif';
+            break;
+          case 'comic':
+            family = '"Comic Sans MS", "Comic Sans", cursive, sans-serif';
+            break;
+          case 'lexend':
+            family = 'Lexend, system-ui, sans-serif';
+            break;
+          case 'atkinson':
+            family = '"Atkinson Hyperlegible", system-ui, sans-serif';
+            break;
+          case 'system':
+          default:
+            family = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        }
+        document.documentElement.style.setProperty('--font-family', family);
+      }
+
+      function setupAccessibilityControls() {
+        const fontPicker = document.getElementById('fontPicker');
+        const lineSlider = document.getElementById('lineSpacingSlider');
+        const letterSlider = document.getElementById('letterSpacingSlider');
+        const wordSlider = document.getElementById('wordSpacingSlider');
+        const lineVal = document.getElementById('lineSpacingValue');
+        const letterVal = document.getElementById('letterSpacingValue');
+        const wordVal = document.getElementById('wordSpacingValue');
+
+        fontPicker.addEventListener('change', () => {
+          applyFontFamily(fontPicker.value);
+        });
+
+        lineSlider.addEventListener('input', () => {
+          const v = parseFloat(lineSlider.value).toFixed(1);
+          document.documentElement.style.setProperty('--line-height', v);
+          lineVal.textContent = v;
+        });
+
+        letterSlider.addEventListener('input', () => {
+          const v = parseFloat(letterSlider.value).toFixed(2);
+          document.documentElement.style.setProperty('--letter-spacing', v + 'em');
+          letterVal.textContent = v;
+        });
+
+        wordSlider.addEventListener('input', () => {
+          const v = parseFloat(wordSlider.value).toFixed(2);
+          document.documentElement.style.setProperty('--word-spacing', v + 'em');
+          wordVal.textContent = v;
+        });
+
+        const highContrastToggle = document.getElementById('highContrastToggle');
+        const adhdFocusToggle = document.getElementById('adhdFocusToggle');
+        const highlighterToggle = document.getElementById('highlighterToggle');
+
+        highContrastToggle.addEventListener('click', () => {
+          document.body.classList.toggle('high-contrast');
+          highContrastToggle.classList.toggle('active');
+        });
+
+        adhdFocusToggle.addEventListener('click', () => {
+          const nowActive = !document.body.classList.contains('adhd-focus');
+          document.body.classList.toggle('adhd-focus', nowActive);
+          adhdFocusToggle.classList.toggle('active', nowActive);
+          if (nowActive) {
+            activateFirstQuestion();
+          } else {
+            clearAdhdFocus();
+          }
+        });
+
+        highlighterToggle.addEventListener('click', () => {
+          highlighterMode = !highlighterMode;
+          highlighterToggle.classList.toggle('active', highlighterMode);
+        });
+      }
+
+      function activateFirstQuestion() {
+        const questions = Array.from(document.querySelectorAll('.question-card'));
+        questions.forEach(q => q.classList.remove('active-question'));
+        if (questions.length > 0) {
+          questions[0].classList.add('active-question');
+        }
+      }
+
+      function revealNextQuestion(currentCard) {
+        if (!document.body.classList.contains('adhd-focus')) return;
+        const questions = Array.from(document.querySelectorAll('.question-card'));
+        const index = questions.indexOf(currentCard);
+        if (index >= 0 && index < questions.length - 1) {
+          questions[index + 1].classList.add('active-question');
+        }
+      }
+
+      function clearAdhdFocus() {
+        const questions = document.querySelectorAll('.question-card');
+        questions.forEach(q => q.classList.remove('active-question'));
+      }
+
+      function setupQuestionInteractions() {
+        const cards = Array.from(document.querySelectorAll('.question-card'));
+
+        cards.forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (!highlighterMode) return;
+            // Avoid toggling when clicking input elements directly? Allow anyway, highlight card.
+            card.classList.toggle('highlighted');
+          });
+
+          const inputs = card.querySelectorAll('input, select, textarea');
+          inputs.forEach(input => {
+            input.addEventListener('change', () => {
+              revealNextQuestion(card);
+            });
+            input.addEventListener('blur', () => {
+              revealNextQuestion(card);
+            });
+          });
+        });
+      }
+
+      function startSpeechRecognition(targetId) {
+        if (!SR) {
+          alert("This browser does not support speech-to-text. Try Chrome.");
+          return;
+        }
+        const field = document.getElementById(targetId);
+        if (!field) return;
+        const recognition = new SR();
+        recognition.lang = 'en-US';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = function(event) {
+          const transcript = event.results[0][0].transcript;
+          if (field.tagName.toLowerCase() === 'textarea') {
+            field.value = (field.value ? field.value + ' ' : '') + transcript;
+          } else {
+            field.value = transcript;
+          }
+          field.focus();
+        };
+
+        recognition.onerror = function(event) {
+          console.error('Speech recognition error:', event.error);
+        };
+
+        recognition.start();
+      }
+
+      function setupMicButtons() {
+        const micButtons = document.querySelectorAll('.mic-btn');
+        micButtons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-target');
+            if (target) {
+              startSpeechRecognition(target);
+            }
+          });
+        });
+      }
+
+      function clearHints() {
+        document.querySelectorAll('.hint').forEach(h => h.classList.remove('visible'));
+      }
+
+      function gradeQuiz() {
+        clearHints();
+        let total = 0;
+        let correct = 0;
+        const wrongItems = [];
+        const usedHints = new Set();
+
+        // Multiple choice and text
+        Object.keys(ANSWER_KEY).forEach(key => {
+          const config = ANSWER_KEY[key];
+          let studentAnswer = '';
+          if (config.type === 'mc') {
+            const checked = document.querySelector('input[name="' + key + '"]:checked');
+            if (!checked) {
+              studentAnswer = '';
+            } else {
+              studentAnswer = checked.value;
+            }
+            total += 1;
+            if (studentAnswer === config.correct) {
+              correct += 1;
+            } else {
+              wrongItems.push(config.label);
+              if (config.hintId) {
+                const hintEl = document.getElementById(config.hintId);
+                if (hintEl) hintEl.classList.add('visible');
+              }
+            }
+          } else if (config.type === 'text') {
+            const inputEl = document.getElementById(key);
+            studentAnswer = inputEl ? inputEl.value : '';
+            total += 1;
+            if (fuzzyMatch(studentAnswer, config.correct)) {
+              correct += 1;
+            } else {
+              wrongItems.push(config.label);
+              if (config.hintId) {
+                const hintEl = document.getElementById(config.hintId);
+                if (hintEl) hintEl.classList.add('visible');
+              }
+            }
+          }
+          if (config.hintId) usedHints.add(config.hintId);
+        });
+
+        // Matching
+        let anyMatchWrong = false;
+        Object.keys(MATCH_KEY).forEach(key => {
+          const config = MATCH_KEY[key];
+          const sel = document.getElementById(key);
+          const val = sel ? sel.value : '';
+          total += 1;
+          if (val === config.correct) {
+            correct += 1;
+          } else {
+            wrongItems.push(config.label);
+            anyMatchWrong = true;
+          }
+        });
+        if (anyMatchWrong) {
+          const hint = document.getElementById('hint-q7');
+          if (hint) hint.classList.add('visible');
+        }
+
+        const resultsDiv = document.getElementById('results');
+        const scoreText = 'Auto-scored: ' + correct + ' / ' + total + '.';
+        let reviewText = '';
+        if (wrongItems.length > 0) {
+          reviewText = ' Items to review: ' + wrongItems.join(', ') + '.';
+        } else {
+          reviewText = ' Items to review: none. Nice job!';
+        }
+        resultsDiv.innerHTML = '<span class="results-strong">' + scoreText + '</span>' + reviewText;
+
+        return { correct, total, wrongItems };
+      }
+
+      function validateStudentInfo() {
+        const email = document.getElementById('studentEmail').value.trim();
+        const first = document.getElementById('firstName').value.trim();
+        const last = document.getElementById('lastName').value.trim();
+        const period = document.getElementById('period').value.trim();
+
+        if (!email || !first || !last || !period) {
+          alert('Please fill in all required student info fields before submitting.');
+          return false;
+        }
+        return true;
+      }
+
+      function sendEmailAndWebhook(scoreObj) {
+        const studentEmail = document.getElementById('studentEmail').value.trim();
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const period = document.getElementById('period').value.trim();
+        const { correct, total, wrongItems } = scoreObj;
+
+        const teacherEmail = 'your-email@school.org';
+        const subject = 'Topic 2 Lesson 2 Boss Battle';
+
+        const lines = [];
+        lines.push('Student: ' + firstName + ' ' + lastName);
+        lines.push('Student email: ' + studentEmail);
+        lines.push('Hour / Period: ' + period);
+        lines.push('Score: ' + correct + ' / ' + total);
+        lines.push('Wrong or review items: ' + (wrongItems.length ? wrongItems.join(', ') : 'None'));
+        lines.push('');
+        lines.push('Source: PixelED Path LLC');
+
+        const body = encodeURIComponent(lines.join('\n'));
+        const mailtoLink = 'mailto:' + encodeURIComponent(teacherEmail) +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + body;
+
+        window.location.href = mailtoLink;
+
+        const payload = {
+          studentEmail,
+          firstName,
+          lastName,
+          period,
+          score: correct + '/' + total,
+          wrongItems,
+          timestamp: new Date().toISOString()
+        };
+
+        try {
+          fetch('YOUR_WEB_APP_URL_HERE', {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          }).catch(err => {
+            console.error('Webhook error (ignored):', err);
+          });
+        } catch (e) {
+          console.error('Webhook exception (ignored):', e);
+        }
+      }
+
+      function saveProgress(showAlert) {
+        const data = {
+          studentInfo: {
+            studentEmail: document.getElementById('studentEmail').value,
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            period: document.getElementById('period').value
+          },
+          answers: {},
+          settings: {
+            highContrast: document.body.classList.contains('high-contrast'),
+            adhdFocus: document.body.classList.contains('adhd-focus'),
+            highlighterMode: highlighterMode,
+            fontPicker: document.getElementById('fontPicker').value,
+            lineSpacing: document.getElementById('lineSpacingSlider').value,
+            letterSpacing: document.getElementById('letterSpacingSlider').value,
+            wordSpacing: document.getElementById('wordSpacingSlider').value
+          },
+          highlightedQuestions: []
+        };
+
+        const inputs = document.querySelectorAll('input, textarea, select');
+        const radioNames = new Set();
+
+        inputs.forEach(el => {
+          const tag = el.tagName.toLowerCase();
+          const type = el.type;
+          if (tag === 'input' && type === 'radio') {
+            radioNames.add(el.name);
+          } else if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+            if (el.id) {
+              data.answers[el.id] = el.value;
+            }
+          }
+        });
+
+        radioNames.forEach(name => {
+          const checked = document.querySelector('input[name="' + name + '"]:checked');
+          if (checked) {
+            data.answers['radio_' + name] = checked.value;
+          } else {
+            data.answers['radio_' + name] = '';
+          }
+        });
+
+        const highlighted = document.querySelectorAll('.question-card.highlighted');
+        highlighted.forEach(card => {
+          const qid = card.getAttribute('data-question-id');
+          if (qid) data.highlightedQuestions.push(qid);
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          if (showAlert) alert('Progress saved locally on this device.');
+        } catch (e) {
+          console.error('Error saving progress:', e);
+          if (showAlert) alert('Could not save progress (localStorage error).');
+        }
+      }
+
+      function loadProgress(showAlert) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            if (showAlert) alert('No saved progress found.');
+            return;
+          }
+          const data = JSON.parse(raw);
+
+          if (data.studentInfo) {
+            document.getElementById('studentEmail').value = data.studentInfo.studentEmail || '';
+            document.getElementById('firstName').value = data.studentInfo.firstName || '';
+            document.getElementById('lastName').value = data.studentInfo.lastName || '';
+            document.getElementById('period').value = data.studentInfo.period || '';
+          }
+
+          if (data.answers) {
+            Object.keys(data.answers).forEach(key => {
+              if (key.startsWith('radio_')) {
+                const name = key.replace('radio_', '');
+                const val = data.answers[key];
+                const radios = document.querySelectorAll('input[name="' + name + '"]');
+                radios.forEach(r => {
+                  r.checked = (r.value === val);
+                });
+              } else {
+                const el = document.getElementById(key);
+                if (el) {
+                  el.value = data.answers[key];
+                }
+              }
+            });
+          }
+
+          if (data.settings) {
+            document.body.classList.toggle('high-contrast', !!data.settings.highContrast);
+            const highContrastToggle = document.getElementById('highContrastToggle');
+            if (highContrastToggle) {
+              highContrastToggle.classList.toggle('active', !!data.settings.highContrast);
+            }
+
+            document.body.classList.toggle('adhd-focus', !!data.settings.adhdFocus);
+            const adhdFocusToggle = document.getElementById('adhdFocusToggle');
+            if (adhdFocusToggle) {
+              adhdFocusToggle.classList.toggle('active', !!data.settings.adhdFocus);
+            }
+
+            highlighterMode = !!data.settings.highlighterMode;
+            const highlighterToggle = document.getElementById('highlighterToggle');
+            if (highlighterToggle) {
+              highlighterToggle.classList.toggle('active', highlighterMode);
+            }
+
+            const fontPicker = document.getElementById('fontPicker');
+            if (fontPicker && data.settings.fontPicker) {
+              fontPicker.value = data.settings.fontPicker;
+              applyFontFamily(fontPicker.value);
+            }
+
+            if (data.settings.lineSpacing) {
+              document.getElementById('lineSpacingSlider').value = data.settings.lineSpacing;
+              document.getElementById('lineSpacingValue').textContent = parseFloat(data.settings.lineSpacing).toFixed(1);
+              document.documentElement.style.setProperty('--line-height', data.settings.lineSpacing);
+            }
+
+            if (data.settings.letterSpacing) {
+              document.getElementById('letterSpacingSlider').value = data.settings.letterSpacing;
+              document.getElementById('letterSpacingValue').textContent = parseFloat(data.settings.letterSpacing).toFixed(2);
+              document.documentElement.style.setProperty('--letter-spacing', data.settings.letterSpacing + 'em');
+            }
+
+            if (data.settings.wordSpacing) {
+              document.getElementById('wordSpacingSlider').value = data.settings.wordSpacing;
+              document.getElementById('wordSpacingValue').textContent = parseFloat(data.settings.wordSpacing).toFixed(2);
+              document.documentElement.style.setProperty('--word-spacing', data.settings.wordSpacing + 'em');
+            }
+
+            if (document.body.classList.contains('adhd-focus')) {
+              activateFirstQuestion();
+            } else {
+              clearAdhdFocus();
+            }
+          }
+
+          document.querySelectorAll('.question-card').forEach(card => {
+            card.classList.remove('highlighted');
+          });
+          if (data.highlightedQuestions && Array.isArray(data.highlightedQuestions)) {
+            data.highlightedQuestions.forEach(qid => {
+              const card = document.querySelector('.question-card[data-question-id="' + qid + '"]');
+              if (card) card.classList.add('highlighted');
+            });
+          }
+
+          if (showAlert) alert('Progress loaded from this device.');
+        } catch (e) {
+          console.error('Error loading progress:', e);
+          if (showAlert) alert('Could not load progress (data error).');
+        }
+      }
+
+      function setupSaveLoadButtons() {
+        const saveBtn = document.getElementById('saveProgressBtn');
+        const loadBtn = document.getElementById('loadProgressBtn');
+
+        saveBtn.addEventListener('click', () => saveProgress(true));
+        loadBtn.addEventListener('click', () => loadProgress(true));
+      }
+
+      function setupFormSubmit() {
+        const form = document.getElementById('bossForm');
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!validateStudentInfo()) return;
+          const score = gradeQuiz();
+          saveProgress(false);
+          sendEmailAndWebhook(score);
+        });
+      }
+
+      function setupTranslatePills() {
+        const pills = document.querySelectorAll('.translate-pill');
+        pills.forEach(pill => {
+          pill.addEventListener('click', () => {
+            const lang = pill.getAttribute('data-lang');
+            try {
+              const combo = document.querySelector('.goog-te-combo');
+              if (!combo) {
+                alert('Please wait for the translator to finish loading, then try again.');
+                return;
+              }
+              combo.value = lang;
+              const event = new Event('change');
+              combo.dispatchEvent(event);
+            } catch (e) {
+              console.error('Translate error:', e);
+            }
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setupAccessibilityControls();
+        setupQuestionInteractions();
+        setupMicButtons();
+        setupSaveLoadButtons();
+        setupFormSubmit();
+        setupTranslatePills();
+        loadProgress(false);
+      });
+    })();
+  </script>
+</body>
+</html>
